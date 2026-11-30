@@ -93,4 +93,4 @@ jobs:
           ssh -o StrictHostKeyChecking=no \
               -i ~/.ssh/id_ed25519 \
               ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }} \
-              "cd ~/homelab/Screenshare && git pull --ff-only origin main && cd webrtc && docker compose up -d --build"
+              "cd ~/homelab/actions_screenshare/Screenshare/webrtc && git pull --ff-only origin main && cd webrtc && docker compose up -d --build"
