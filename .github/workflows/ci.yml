@@ -88,9 +88,9 @@ jobs:
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
-      - name: Test SSH connection
+      - name: Deploy Screenshare
         run: |
           ssh -o StrictHostKeyChecking=no \
               -i ~/.ssh/id_ed25519 \
               ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }} \
-              "whoami"
+              "cd ~/homelab/Screenshare && git pull --ff-only origin main && cd webrtc && docker compose up -d --build"
